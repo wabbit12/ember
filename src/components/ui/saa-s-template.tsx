@@ -440,8 +440,8 @@ const Hero = React.memo(() => {
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="mb-9 max-w-xl text-center text-sm leading-relaxed text-white/55 md:text-base"
         >
-          A copy-paste landing kit for React, shadcn/ui, and Tailwind — built
-          to ship polished SaaS pages without fighting the design.
+          Ember is a warm, ready-to-ship landing kit — paste it into your
+          Next.js app, swap the brand, and launch with confidence.
         </motion.p>
 
         <motion.a

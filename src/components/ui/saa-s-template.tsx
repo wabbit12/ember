@@ -45,7 +45,7 @@ function EmberBorderTravel({ id }: { id: string }) {
 
   return (
     <svg
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[active]:opacity-100"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
@@ -72,6 +72,23 @@ function EmberBorderTravel({ id }: { id: string }) {
       />
     </svg>
   );
+}
+
+function useTapActive<T extends string | number>() {
+  const [activeId, setActiveId] = React.useState<T | null>(null);
+
+  const getTapProps = React.useCallback(
+    (id: T) => ({
+      "data-active": activeId === id ? true : undefined,
+      onPointerUp: (event: React.PointerEvent) => {
+        if (event.pointerType === "mouse") return;
+        setActiveId((current) => (current === id ? null : id));
+      },
+    }),
+    [activeId]
+  );
+
+  return { activeId, getTapProps };
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -582,6 +599,8 @@ const NewVersion = React.memo(() => {
 NewVersion.displayName = "NewVersion";
 
 const GettingStarted = React.memo(() => {
+  const { getTapProps } = useTapActive<string>();
+
   return (
     <section
       id="getting-started"
@@ -626,15 +645,16 @@ const GettingStarted = React.memo(() => {
           ].map((item) => (
             <motion.li
               key={item.step}
-              className="group relative"
+              className="group relative touch-manipulation"
               variants={fadeUp}
               transition={{ duration: 0.45, ease: "easeOut" }}
+              {...getTapProps(item.step)}
             >
-              <div className="relative flex min-h-[28rem] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] bg-gradient-to-b from-white/[0.04] to-transparent p-6 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#c2783a]/40 group-hover:shadow-[0_0_32px_rgba(194,120,58,0.22)] md:min-h-[32rem] md:p-8">
+              <div className="relative flex min-h-[28rem] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] bg-gradient-to-b from-white/[0.04] to-transparent p-6 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#c2783a]/40 group-hover:shadow-[0_0_32px_rgba(194,120,58,0.22)] group-data-[active]:-translate-y-1 group-data-[active]:border-[#c2783a]/40 group-data-[active]:shadow-[0_0_32px_rgba(194,120,58,0.22)] md:min-h-[32rem] md:p-8">
                 <EmberBorderTravel id={item.step} />
 
                 <div className="relative z-10 flex min-h-0 flex-1 flex-col">
-                  <div className="text-4xl font-medium tracking-tight text-[#e8a86a] transition-colors duration-500 group-hover:text-[#f0c27a] md:text-5xl">
+                  <div className="text-4xl font-medium tracking-tight text-[#e8a86a] transition-colors duration-500 group-hover:text-[#f0c27a] group-data-[active]:text-[#f0c27a] md:text-5xl">
                     {item.step}
                   </div>
                   <h3 className="mt-3 text-xl font-medium text-white">
@@ -700,6 +720,8 @@ const GettingStarted = React.memo(() => {
 GettingStarted.displayName = "GettingStarted";
 
 const ComponentsSection = React.memo(() => {
+  const { getTapProps } = useTapActive<string>();
+
   return (
     <section
       id="components"
@@ -758,15 +780,16 @@ const ComponentsSection = React.memo(() => {
           ].map(({ icon: Icon, title, body }, index) => (
             <motion.div
               key={title}
-              className="group relative"
+              className="group relative touch-manipulation"
               variants={fadeUp}
               transition={{ duration: 0.45, ease: "easeOut" }}
+              {...getTapProps(title)}
             >
-              <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] bg-gradient-to-b from-white/[0.04] to-transparent p-6 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#c2783a]/40 group-hover:shadow-[0_0_32px_rgba(194,120,58,0.22)]">
+              <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] bg-gradient-to-b from-white/[0.04] to-transparent p-6 transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#c2783a]/40 group-hover:shadow-[0_0_32px_rgba(194,120,58,0.22)] group-data-[active]:-translate-y-1 group-data-[active]:border-[#c2783a]/40 group-data-[active]:shadow-[0_0_32px_rgba(194,120,58,0.22)]">
                 <EmberBorderTravel id={`comp-${index}`} />
 
                 <div className="relative z-10">
-                  <div className="mb-4 flex size-10 items-center justify-center rounded-lg border border-white/10 bg-black text-white/70 transition-colors duration-500 group-hover:border-[#c2783a]/40 group-hover:text-[#e8a86a]">
+                  <div className="mb-4 flex size-10 items-center justify-center rounded-lg border border-white/10 bg-black text-white/70 transition-colors duration-500 group-hover:border-[#c2783a]/40 group-hover:text-[#e8a86a] group-data-[active]:border-[#c2783a]/40 group-data-[active]:text-[#e8a86a]">
                     <Icon size={18} />
                   </div>
                   <h3 className="mb-2 text-base font-medium text-white">
